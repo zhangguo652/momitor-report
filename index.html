@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心电监护仪设备性能检测报告</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        @page { size: A4; margin: 20mm; }
+        @media print {
+            body { -webkit-print-color-adjust: exact; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans text-gray-800">
+    <div class="no-print max-w-4xl mx-auto mb-4 p-4 text-right">
+        <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md shadow-md transition-colors duration-200">
+            <i class="fa fa-print mr-2"></i>打印报告
+        </button>
+    </div>
+    <div class="max-w-4xl mx-auto bg-white p-8 shadow-lg rounded-lg border border-gray-200">
+        <div class="text-center border-b-2 border-blue-600 pb-4 mb-6">
+            <h1 class="text-2xl font-bold text-gray-900 mb-1">医用心电监护仪性能检测登记表</h1>
+            <p class="text-sm text-gray-500">Medical Monitor Performance Report</p >
+        </div>
+        <div class="mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">设备编号</p >
+                    <p class="text-lg font-semibold">ICU-MON-001</p >
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">注册时间</p >
+                    <p class="text-lg font-semibold" id="regTime">2026-03-10 15:30:00</p >
+                </div>
+            </div>
+        </div>
+        <div class="p-5 rounded-r-lg mb-8">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl font-bold flex items-center">
+                    实时运行状态
+                </h2>
+                <span id="current-time" class="text-sm font-mono bg-gray-100 px-3 py-1 rounded-md"></span>
+            </div>
+            <p class="mt-2 text-2xl font-bold">设备性能良好，运行正常</p >
+            <p class="text-sm mt-1">监护导联连接正常，生命体征波形稳定，无报警故障。</p >
+        </div>
+        <div class="mb-8">
+            <h2 class="text-lg font-bold mb-3 border-b pb-2">技术指标与检测详情</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full bg-white border border-gray-200">
+                    <thead>
+                        <tr class="bg-gray-100">
+                            <th class="py-3 px-4 text-left text-sm font-semibold text-gray-700 border">检测项目</th>
+                            <th class="py-3 px-4 text-left text-sm font-semibold text-gray-700 border">标准值</th>
+                            <th class="py-3 px-4 text-left text-sm font-semibold text-gray-700 border">实测值/状态</th>
+                            <th class="py-3 px-4 text-left text-sm font-semibold text-gray-700 border">备注</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="py-3 px-4 border">心电波形(ECG)</td>
+                            <td class="py-3 px-4 border">波形清晰，无干扰</td>
+                            <td class="py-3 px-4 border">正常</td>
+                            <td class="py-3 px-4 border">心率监测准确</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 border">血氧监测(SpO2)</td>
+                            <td class="py-3 px-4 border">95%-100%</td>
+                            <td class="py-3 px-4 border">98%</td>
+                            <td class="py-3 px-4 border">传感器连接良好</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 border">电池续航</td>
+                            <td class="py-3 px-4 border">≥ 4小时</td>
+                            <td class="py-3 px-4 border">4.5 小时</td>
+                            <td class="py-3 px-4 border">待机状态优秀</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 border">报警系统</td>
+                            <td class="py-3 px-4 border">灵敏度可调</td>
+                            <td class="py-3 px-4 border">正常</td>
+                            <td class="py-3 px-4 border">声光报警正常</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- 只在这里加了登记人，其他完全没动 -->
+        <div class="text-right text-lg font-semibold mt-10">
+            登记人：C护士  B护士
+        </div>
+    </div>
+    <script>
+        const timeElement = document.getElementById('current-time');
+        function refreshTime() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const formattedTime = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+            timeElement.textContent = formattedTime;
+        }
+        refreshTime();
+        setInterval(refreshTime, 1000);
+    </script>
+</body>
+</html>
